@@ -254,10 +254,16 @@ body {
 }
 
 #subtitle {
-    grid-area: details;
-    width: 100%;
-    height: 100%;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 21;
+    display: flex;
+    align-items: center;
+    width: 90vw;
+    height: 4.8vh;
     padding: 0 2vw;
+    overflow: hidden;
     font-size: clamp(0.65rem, 2.2vh, 2rem);
     line-height: 1;
     font-weight: 600;
@@ -333,6 +339,25 @@ body {
 
 #subtitle .scroll-text {
     padding-right: 70px;
+}
+
+#subtitle .scroll-text {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 4rem);
+    height: 100%;
+}
+
+.news-title-item,
+.news-title-separator {
+    flex: 0 0 auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.news-title-separator {
+    font-size: 1.35em;
+    font-weight: 900;
 }
 
 #question {

@@ -37,13 +37,13 @@
                 <span class="scroll-text">Nowosci w BCU !</span>
             </span>
         </h1>
-        <h2 id="subtitle">
-            <span class="scroll-wrapper">
-                <span class="scroll-text">Dyrektor ogłasza nowe plany dla BCU</span>
-            </span>
-        </h2>
         <h2 id="hours">12:00</h2>
     </div>
+    <h2 id="subtitle">
+        <span class="scroll-wrapper">
+            <span class="scroll-text"></span>
+        </span>
+    </h2>
     <img src="visuals/obraz.png" id="logo">
     <div id="countdown" aria-hidden="true">
         <svg class="countdown-ring" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
@@ -180,14 +180,6 @@
             }
         }
 
-        function checkTitleScroll() {
-            checkScroll('mainTitle');
-        }
-
-        function checkSubtitleScroll() {
-            checkScroll('subtitle');
-        }
-
         function updateNews(data) {
             let image = document.getElementById("mainImage");
             let video = document.getElementById("mainVideo");
@@ -199,15 +191,11 @@
             console.log('updateNews', data);
             
             if (data.type == "zdjecie") {
-                title.style.display = "block";
-                subtitle.style.display = "block";
                 video.style.display = "none";
                 question.style.display = "none";
                 image.style.display = "block";
                 image.src = 'visuals/' + data.file;
             } else if (data.type == "wideo") {
-                title.style.display = "block";
-                subtitle.style.display = "block";
                 image.style.display = "none";
                 question.style.display = "none";
                 if (!video) { console.log('no video element'); }
@@ -228,8 +216,6 @@
             } else if (data.type == "pytanie_testowe") {
                 video.style.display = "none";
                 image.style.display = "none";
-                title.style.display = "none";
-                subtitle.style.display = "none";
                 question.style.display = "block";
                 let questionText = document.getElementById("questionText");
                 if (questionText) {
@@ -255,16 +241,10 @@
                 titleSpan.textContent = data.title;
             }
             
-            const subtitleSpan = subtitle.querySelector('.scroll-text');
-            if (subtitleSpan) {
-                subtitleSpan.textContent = data.subtitle;
-            }
-            
             showNewsElements();
 
             requestAnimationFrame(() => {
-                checkTitleScroll();
-                checkSubtitleScroll();
+                checkScroll('mainTitle');
             });
 
             if (hideTimer) clearTimeout(hideTimer);
@@ -307,8 +287,7 @@
 
         if (!isPreview) {
             requestAnimationFrame(() => {
-                checkTitleScroll();
-                checkSubtitleScroll();
+                checkScroll('mainTitle');
             });
         }
 
@@ -384,11 +363,63 @@
             loadNews();
         }
 
+        let newsTitles = [];
+        function addNewsTitlesToTicker(ticker, repeatCount) {
+            const separator = '•';
+            for (let repeat = 0; repeat < repeatCount; repeat += 1) {
+                for (const title of newsTitles) {
+                    const titleElement = document.createElement('p');
+                    titleElement.className = 'news-title-item';
+                    titleElement.textContent = title;
+                    ticker.appendChild(titleElement);
+
+                    const separatorElement = document.createElement('p');
+                    separatorElement.className = 'news-title-separator';
+                    separatorElement.textContent = separator;
+                    ticker.appendChild(separatorElement);
+                }
+            }
+        }
+
+        function startNewsTitlesLoop() {
+            const ticker = document.querySelector('#subtitle .scroll-text');
+            const subtitle = document.getElementById('subtitle');
+            if (!ticker || !subtitle || newsTitles.length === 0) return;
+
+            ticker.textContent = '';
+            addNewsTitlesToTicker(ticker, 1);
+            requestAnimationFrame(() => {
+                const sequenceWidth = ticker.scrollWidth;
+                const repeatCount = sequenceWidth > 0
+                    ? Math.max(1, Math.ceil(subtitle.clientWidth / sequenceWidth) + 1)
+                    : 1;
+                if (repeatCount > 1) {
+                    ticker.textContent = '';
+                    addNewsTitlesToTicker(ticker, repeatCount);
+                }
+                checkScroll('subtitle');
+            });
+        }
+
+        async function getTitles() {
+            try {
+                let response = await fetch('getTitles.php');
+                let data = await response.json();
+                if (data && !data.error) {
+                    newsTitles = data.titles || [];
+                } else 
+                    console.error('Blad przy pobieraniu tytulow:', data.error);
+            } catch (error) {
+                console.error('Blad przy pobieraniu tytulow:', error);
+            }
+        }
+
         if (!isPreview) {
             setInterval(loadWeatherFirst, 300000);
             hideNewsElements();
             loadWeatherFirst();
             loadNews();
+            getTitles().then(startNewsTitlesLoop);
 
             let prevButton = document.getElementById('previousButton');
             let nextButton = document.getElementById('nextButton');
@@ -403,6 +434,8 @@
             });
             prevButton.addEventListener('click', showPreviousNews);
             nextButton.addEventListener('click', skipToNextNews);
+
+
         } else {
             document.getElementById('weatherWidget').classList.remove('hidden');
         }

@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Lis 09, 2026 at 07:26 PM
+-- Generation Time: Lis 30, 2026 at 10:09 PM
 -- Wersja serwera: 10.4.32-MariaDB
--- Wersja PHP: 8.0.30
+-- Wersja PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -42,35 +42,35 @@ CREATE TABLE `news` (
 
 INSERT INTO `news` (`id`, `plik`, `tytul`, `opis`, `czas_trwania`, `rodzaj`) VALUES
 (1, '1029b.jpg', '11 Listopada: Dzień, w którym Polska wrócila na mapę!', 'Upamiętnia odzyskanie przez Polskę niepodległości w 1918 roku, po 123 latach zaborów. Tego dnia – wraz z zakończeniem I wojny światowej – Polska powróciła na mapę świata, a Józef Piłsudski przejął władzę nad odradzającym się państwem. Świętujemy go, wywieszając biało-czerwone flagi i biorąc udział w uroczystościach.', 20, 'zdjecie'),
-(2, '', '', '', 15, 'pytanie_testowe'),
+(2, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (3, 'dp4.jpg', 'Diecezjalna Pielgrzymka Maturzystów', '21 października uczniowie klas 5Tia i 5Tel, wraz z wychowawcami: p. Beatą Kuczyńską, p. Ingą Bartosiewicz, p. Wiolettą Ponikowską oraz siostrą Małgorzatą Prokopiuk, uczestniczyli w Diecezjalnej Pielgrzymce Maturzystów do Sanktuarium Matki Boskiej Nieustającej Pomocy w Radzyniu Podlaskim.', 15, 'zdjecie'),
-(4, '', '', '', 15, 'pytanie_testowe'),
+(4, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (5, 'zdjecie-1-1024x684.jpg', 'Kolejny sukces Mikołaja Lemiecha', '30 października 2026 r. w Muzeum Sił Zbrojnych w Dęblinie odbył się II Dębliński Festiwal Poezji im. Marii Pawlikowskiej-Jasnorzewskiej, gromadząc 48 uczestników z całego regionu. Z dumą informujemy, że Mikołaj Lemiech z naszej szkoły zdobył II miejsce w kategorii poezji śpiewanej, zachwycając jury m.in. interpretacją „Elegii o chłopcu polskim”.', 15, 'zdjecie'),
-(6, '', '', '', 15, 'pytanie_testowe'),
+(6, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (7, 'IMG20260915121506-1.jpg', 'Uczniowie naszej szkoły wzięli udział w kampanii „BohaterON”!', '15 września br. klasy 5Tia, 3Km oraz uczniowie z 4Th i 2Km włączyli się w projekt „BohaterON w Twojej Szkole”. Tegoroczna edycja przybliżyła młodzieży historię Haliny Rogozińskiej „Małej” – łączniczki z Powstania Warszawskiego.', 15, 'zdjecie'),
-(8, '', '', '', 15, 'pytanie_testowe'),
+(8, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (9, '1029b_1794245133.jpg', '11 Listopada: Dzień, w którym Polska wrócila na mapę!', 'Upamiętnia odzyskanie przez Polskę niepodległości w 1918 roku, po 123 latach zaborów. Tego dnia – wraz z zakończeniem I wojny światowej – Polska powróciła na mapę świata, a Józef Piłsudski przejął władzę nad odradzającym się państwem. Świętujemy go, wywieszając biało-czerwone flagi i biorąc udział w uroczystościach.', 20, 'zdjecie'),
-(10, '', '', '', 15, 'pytanie_testowe'),
+(10, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (11, 'IMG_7521-1-1024x969.jpeg', 'Warsztaty profilaktyczne dla uczniów', 'W dniach 1 i 8 października 2026 r. uczniowie licznych klas naszej szkoły wzięli udział w warsztatach prowadzonych przez specjalistki z SOPRiIK w Łukowie.', 15, 'zdjecie'),
-(12, '', '', '', 15, 'pytanie_testowe'),
+(12, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (13, 'Zrzut-ekranu-2026-10-10-155333.png', 'Zespół Szkół Nr 1 szkołą partnerską SCWEW w Łukowie!', 'Nasza szkoła nawiązała współpracę ze Specjalistycznym Centrum Wspierającym Edukację Włączającą (SCWEW) w Łukowie. Dzięki temu zyskujemy specjalistyczne wsparcie i nowe możliwości, by jeszcze lepiej odpowiadać na potrzeby uczniów i tworzyć przestrzeń do rozwoju dla każdego z nich.', 20, 'zdjecie'),
-(14, '', '', '', 15, 'pytanie_testowe'),
+(14, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (15, '1029b_1794245413.jpg', '11 Listopada: Dzień, w którym Polska wrócila na mapę!', 'Upamiętnia odzyskanie przez Polskę niepodległości w 1918 roku, po 123 latach zaborów. Tego dnia – wraz z zakończeniem I wojny światowej – Polska powróciła na mapę świata, a Józef Piłsudski przejął władzę nad odradzającym się państwem. Świętujemy go, wywieszając biało-czerwone flagi i biorąc udział w uroczystościach.', 20, 'zdjecie'),
-(16, '', '', '', 15, 'pytanie_testowe'),
+(16, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (17, 'logo_echo-1024x683.jpg', 'Konkurs Literacki „Echo łukowskich lasów - Ksiądz Generał Stanisław Brzóska - niezłomny obrońca wolności.\"', 'Zapraszamy do udziału w konkursie literackim organizowanym przez posła do PE Mariusza Kamińskiego, Starostę Łukowskiego Dariusza Szustka oraz Klub Gazety Polskiej Łuków. Inicjatywa ma na celu promowanie postaw patriotycznych, piękna języka ojczystego oraz odkrywanie młodych talentów.', 20, 'zdjecie'),
-(18, '', '', '', 15, 'pytanie_testowe'),
+(18, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (19, '29.10.2026-BCU-DLA-SZKOL-warsztaty-1.jpg', 'BCU DLA SZKÓŁ – Technologie, praktyka, przemysł', '29 października 2026 r. w łukowskim BCU odbyły się warsztaty dla 34 nauczycieli i doradców zawodowych z 24 szkół podstawowych. Spotkanie poświęcono łączeniu nowoczesnych technologii przemysłowych z edukacją i lepszemu doradztwu zawodowemu dla młodzieży.', 15, 'zdjecie'),
-(20, '', '', '', 15, 'pytanie_testowe'),
+(20, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (21, '1029b_1794245755.jpg', '11 Listopada: Dzień, w którym Polska wrócila na mapę!', 'Upamiętnia odzyskanie przez Polskę niepodległości w 1918 roku, po 123 latach zaborów. Tego dnia – wraz z zakończeniem I wojny światowej – Polska powróciła na mapę świata, a Józef Piłsudski przejął władzę nad odradzającym się państwem. Świętujemy go, wywieszając biało-czerwone flagi i biorąc udział w uroczystościach.', 20, 'zdjecie'),
-(22, '', '', '', 15, 'pytanie_testowe'),
+(22, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (23, '4.-Podziel-sie-wspomnieniem-z-ALEJ.jpg', '100 LAT - 100 HISTORII, PODZIEL SIĘ WSPOMNIENIEM Z ALEJ!', 'W 2027 roku „Aleje” będą obchodzić jubileusz 100-lecia istnienia. Z tej okazji zapraszamy absolwentów, nauczycieli, pracowników oraz ich rodziny do wspólnego tworzenia wyjątkowej kolekcji wspomnień i pamiątek o historii naszej szkoły.', 20, 'zdjecie'),
-(24, '', '', '', 15, 'pytanie_testowe'),
+(24, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (25, 'att.b1O6q2nvwlzVoXoPbHBIz1BrP6JlH-hhefbnGNsAPDk-852x1024.jpg', 'Tydzień Uczniowskiej Supermocy - Nasze drzewo supermocy', 'W naszej szkole zrealizowaliśmy ogólnopolski projekt „Tydzień Uczniowskiej Supermocy”, którego celem jest odkrywanie mocnych stron uczniów, wzmacnianie poczucia własnej wartości oraz budowanie pozytywnego obrazu siebie.', 15, 'zdjecie'),
-(26, '', '', '', 15, 'pytanie_testowe'),
+(26, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (27, '1029b_1794245935.jpg', '11 Listopada: Dzień, w którym Polska wrócila na mapę!', 'Upamiętnia odzyskanie przez Polskę niepodległości w 1918 roku, po 123 latach zaborów. Tego dnia – wraz z zakończeniem I wojny światowej – Polska powróciła na mapę świata, a Józef Piłsudski przejął władzę nad odradzającym się państwem. Świętujemy go, wywieszając biało-czerwone flagi i biorąc udział w uroczystościach.', 20, 'zdjecie'),
-(28, '', '', '', 15, 'pytanie_testowe'),
+(28, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe'),
 (29, 'IMG20260928120549-1024x578.jpg', 'VII Ogólnopolski Tydzień Szczęścia w Szkole', 'W dniach 28 września – 4 października 2026 r. w naszej szkole odbył się VII Ogólnopolski Tydzień Szczęścia w Szkole pod hasłem „W dialogu z przyszłością”. Każdy dzień przyniósł inne wyzwania, zadania i inspiracje, które promowały dobrostan, dbanie o zdrowie psychiczne oraz refleksję nad przyszłością wśród całej społeczności szkolnej.', 20, 'zdjecie'),
-(30, '', '', '', 15, 'pytanie_testowe');
+(30, '', 'Sprawdż swoją wiedzę !', '', 15, 'pytanie_testowe');
 
 -- --------------------------------------------------------
 
