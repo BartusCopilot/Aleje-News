@@ -89,7 +89,7 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
 }
 
-#formularz,
+#formularzDodaj,
 #podglad,
 #baza {
     width: 100%;
@@ -100,19 +100,19 @@ button:focus-visible {
     box-shadow: var(--shadow);
 }
 
-#formularz h1,
+#formularzDodaj h1,
 #baza h1 {
     margin: 0 0 1.5rem;
     font-size: clamp(1.35rem, 2vw, 2rem);
 }
 
-#formularz > p {
+#formularzDodaj > p {
     margin: 0 0 0.4rem;
     color: var(--muted);
 }
 
-#formularz select,
-#formularz input {
+#formularzDodaj select,
+#formularzDodaj input {
     width: 100%;
     margin: 0.35rem 0 1rem;
     padding: 0.7rem 0.8rem;
@@ -122,15 +122,15 @@ button:focus-visible {
     border-radius: 7px;
 }
 
-#formularz label {
+#formularzDodaj label {
     display: block;
     margin-top: 0.35rem;
     color: var(--muted);
     font-size: 0.9rem;
 }
 
-#formularz [type="media"],
-#formularz [type="pytanie_testowe"] {
+#formularzDodaj [type="media"],
+#formularzDodaj [type="pytanie_testowe"] {
     margin-top: 0.75rem;
 }
 
@@ -224,6 +224,54 @@ button:focus-visible {
 #tabelaBaza tbody .wiersz-newsa:focus-visible td {
     outline: 2px solid var(--cyan);
     outline-offset: -2px;
+}
+
+.akcjeTd {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+}
+
+#edytujDane {
+    display: none;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+#formularzEdytuj {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: clamp(1rem, 2vw, 2rem);
+    background: rgba(7, 27, 49, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+#formularzEdytuj h1 {
+    margin: 0 0 1.25rem;
+}
+
+#formularzEdytuj label {
+    display: block;
+    margin: 0.75rem 0 0.35rem;
+    color: var(--muted);
+}
+
+#formularzEdytuj input,
+#formularzEdytuj select {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    color: var(--text);
+    background: rgba(7, 27, 49, 0.9);
+    border: 1px solid rgba(169, 194, 212, 0.35);
+    border-radius: 7px;
+}
+
+#formularzEdytuj button {
+    margin-top: 1rem;
 }
 
 @media (max-width: 900px) {

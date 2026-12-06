@@ -1,13 +1,9 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
+require_once 'db.php';
 
-$connection = mysqli_connect('localhost', 'root', '', 'alejenews');
-if (!$connection) {
-    echo json_encode(['error' => 'Brak polaczenia z baza']);
-    exit;
-}
 $sql = "SELECT tytul FROM news WHERE tytul != 'Sprawdż swoją wiedzę !' ORDER BY id DESC;";
-$result = mysqli_query($connection, $sql);
+$result = mysqli_query($conn, $sql);
 if (!$result) {
     echo json_encode(['error' => 'Blad zapytania']);
     exit;

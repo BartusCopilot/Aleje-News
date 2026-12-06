@@ -1,16 +1,9 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
+require_once 'db.php';
 
-$polaczenie = mysqli_connect('localhost', 'root', '', 'alejenews');
-if (!$polaczenie) {
-    http_response_code(500);
-    echo json_encode(['sukces' => false, 'komunikat' => 'Brak połączenia z bazą danych.']);
-    exit;
-}
-
-mysqli_set_charset($polaczenie, 'utf8mb4');
 $zapytanie = mysqli_query(
-    $polaczenie,
+    $conn,
     "SELECT
         news.id,
         news.rodzaj,

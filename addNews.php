@@ -1,13 +1,7 @@
 <?php
 ini_set('display_errors', '0');
 header('Content-Type: application/json');
-
-$conn = mysqli_connect("localhost", "root", "", "alejenews");
-if (!$conn) {
-    http_response_code(500);
-    echo json_encode(['sukces' => false, 'komunikat' => 'Nie udało się połączyć z bazą danych.']);
-    exit;
-}
+require_once 'db.php';
 
 if (empty($_POST) && empty($_FILES) && !empty($_SERVER['CONTENT_LENGTH'])) {
     http_response_code(413);
@@ -29,7 +23,7 @@ if (!in_array($rodzaj, $dozwoloneRodzaje, true) || $czasTrwania === false || $cz
 }
 
 $plik = '';
-$tytul = '';
+$tytul = 'Sprawdź swoją wiedzę !';
 $opis = '';
 $przeniesionyPlik = null;
 $danePytania = null;
@@ -105,9 +99,7 @@ if ($rodzaj === 'zdjecie' || $rodzaj === 'wideo') {
     }
 }
 
-$polaczenie = $conn;
-$polaczenie->set_charset('utf8mb4');
-$zapytanieNews = $polaczenie->prepare(
+$zapytanieNews = $conn->prepare(
     'INSERT INTO news (plik, tytul, opis, czas_trwania, rodzaj) VALUES (?, ?, ?, ?, ?)'
 );
 $zapytanieNews->bind_param('sssis', $plik, $tytul, $opis, $czasTrwania, $rodzaj);
@@ -122,18 +114,16 @@ if (!$zapytanieNews->execute()) {
 }
 
 if ($rodzaj === 'pytanie_testowe') {
-    $newsId = $polaczenie->insert_id;
+    $newsId = $conn->insert_id;
     [$trescPytania, $odpA, $odpB, $odpC, $odpD, $poprawnaOdp] = $danePytania;
-    $mapaPoprawnychOdpowiedzi = ['odpA' => 'A', 'odpB' => 'B', 'odpC' => 'C', 'odpD' => 'D'];
-    $poprawnaOdp = $mapaPoprawnychOdpowiedzi[$poprawnaOdp] ?? '';
-    if ($poprawnaOdp === '') {
-        mysqli_query($polaczenie, 'DELETE FROM news WHERE id = ' . (int) $newsId);
+    if (!in_array($poprawnaOdp, ['A', 'B', 'C', 'D'], true)) {
+        mysqli_query($conn, 'DELETE FROM news WHERE id = ' . (int) $newsId);
         http_response_code(400);
         echo json_encode(['sukces' => false, 'komunikat' => 'Nieprawidłowa poprawna odpowiedź.']);
         exit;
     }
 
-    $zapytaniePytanie = $polaczenie->prepare(
+    $zapytaniePytanie = $conn->prepare(
         'INSERT INTO pytania_testowe (news_id, tresc_pytania, odp_a, odp_b, odp_c, odp_d, poprawna_odp) VALUES (?, ?, ?, ?, ?, ?, ?)'
     );
     $zapytaniePytanie->bind_param(
@@ -147,7 +137,7 @@ if ($rodzaj === 'pytanie_testowe') {
         $poprawnaOdp
     );
     if (!$zapytaniePytanie->execute()) {
-        mysqli_query($polaczenie, 'DELETE FROM news WHERE id = ' . (int) $newsId);
+        mysqli_query($conn, 'DELETE FROM news WHERE id = ' . (int) $newsId);
         http_response_code(500);
         echo json_encode(['sukces' => false, 'komunikat' => 'Nie udało się zapisać pytania.']);
         exit;

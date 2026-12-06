@@ -1,12 +1,6 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-
-$connection = mysqli_connect('localhost', 'root', '', 'alejenews');
-
-if (!$connection) {
-    echo json_encode(['error' => 'Brak polaczenia z baza']);
-    exit;
-}
+require_once 'db.php';
 
 $after = isset($_GET['after']) ? (int)$_GET['after'] : 0;
 
@@ -16,7 +10,7 @@ $sql = "SELECT id, plik, tytul, opis, czas_trwania, rodzaj
         ORDER BY id ASC
         LIMIT 1";
 
-$result = mysqli_query($connection, $sql);
+$result = mysqli_query($conn, $sql);
 
 if (!$result) {
     echo json_encode(['error' => 'Blad zapytania']);
@@ -26,7 +20,7 @@ if (!$result) {
 $row = mysqli_fetch_assoc($result);
 
 if (!$row) {
-    $fallback = mysqli_query($connection, "SELECT id, plik, tytul, opis, czas_trwania , rodzaj
+    $fallback = mysqli_query($conn, "SELECT id, plik, tytul, opis, czas_trwania , rodzaj
         FROM news ORDER BY id ASC LIMIT 1");
     $row = mysqli_fetch_assoc($fallback);
 }
@@ -34,7 +28,7 @@ if (!$row) {
 if (!$row) {
     echo json_encode([
         'id' => 0,
-        'file' => 'visuals/aleje.jpg',
+        'file' => 'aleje.jpg',
         'title' => 'Brak newsów',
         'subtitle' => '',
         'time' => 10,
@@ -44,7 +38,7 @@ if (!$row) {
 }
 
 if ($row['rodzaj'] === "pytanie_testowe") {
-    $fallback = mysqli_query($connection, "SELECT id, tresc_pytania, odp_a, odp_b, odp_c, odp_d, poprawna_odp
+    $fallback = mysqli_query($conn, "SELECT id, tresc_pytania, odp_a, odp_b, odp_c, odp_d, poprawna_odp
         FROM pytania_testowe WHERE news_id = " . $row['id'] . " ORDER BY id ASC LIMIT 1 ");
     $questionRow = mysqli_fetch_assoc($fallback);
     echo json_encode([

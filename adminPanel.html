@@ -14,47 +14,44 @@
     </div>
     <div id="obszarRoboczy">
         <div id="dodajNewsa">
-            <div id="formularz">
-            <h1>Dodaj newsa</h1>
-            <p>Rodzaj: </p>
-            <select name="rodzaj" id="rodzaj">
-                <option value="zdjecie">Zdjecie</option>
-                <option value="wideo">Wideo</option>
-                <option value="pytanie_testowe">Pytanie testowe</option>
-            </select><br>
-            <div type="media">
-                <label for="tytul">Tytuł newsa:</label>
-                <input type="text" id="tytul" name="tytul"><br>
-                <label for="plik">Plik:</label>
-                <input type="file" id="plik" name="plik"><br>
-                <label for="opis">Opis:</label>
-                <input type="text" id="opis" name="opis"><br>
-                <label for="czasTrwania">Czas trwania (w sekundach):</label>
-                <input type="number" id="czasTrwania" name="czasTrwania"><br>
-                <button onclick="dodajNewsa()">Dodaj newsa</button>
-            </div>
-            <div type="pytanie_testowe" style="display: none;">
-                <label for="czasTrwania">Czas trwania (w sekundach):</label>
-                <input type="number" id="czasTrwania" name="czasTrwania"><br>
-                <label for="trescPytania">Tresc pytania: </label>
-                <input type="text" id="trescPytania" name="trescPytania"><br>
-                <label for="odpA">Odpowiedz A: </label>
-                <input type="text" id="odpA" name="odpA"><br>
-                <label for="odpB">Odpowiedz B: </label>
-                <input type="text" id="odpB" name="odpB"><br>
-                <label for="odpC">Odpowiedz C: </label>
-                <input type="text" id="odpC" name="odpC"><br>
-                <label for="odpD">Odpowiedz D: </label>
-                <input type="text" id="odpD" name="odpD"><br>
-                <label for="poprawnaOdp">Poprawna odpowiedz: </label>
-                <select name="poprawnaOdp" id="poprawnaOdp">
-                    <option value="odpA">Odpowiedz A</option>
-                    <option value="odpB">Odpowiedz B</option>
-                    <option value="odpC">Odpowiedz C</option>
-                    <option value="odpD">Odpowiedz D</option>
+            <div id="formularzDodaj">
+                <h1>Dodaj newsa</h1>
+                <label>Rodzaj: </label>
+                <select name="rodzaj">
+                    <option value="zdjecie">Zdjecie</option>
+                    <option value="wideo">Wideo</option>
+                    <option value="pytanie_testowe">Pytanie testowe</option>
                 </select><br>
+                <div type="media">
+                    <label>Tytuł newsa:</label>
+                    <input type="text" name="tytul"><br>
+                    <label>Plik:</label>
+                    <input type="file" name="plik"><br>
+                    <label>Opis:</label>
+                    <input type="text" name="opis"><br>
+                </div>
+                <div type="pytanie_testowe" style="display: none;">
+                    <label>Tresc pytania: </label>
+                    <input type="text" name="trescPytania"><br>
+                    <label>Odpowiedz A: </label>
+                    <input type="text" name="odpA"><br>
+                    <label>Odpowiedz B: </label>
+                    <input type="text" name="odpB"><br>
+                    <label>Odpowiedz C: </label>
+                    <input type="text" name="odpC"><br>
+                    <label>Odpowiedz D: </label>
+                    <input type="text" name="odpD"><br>
+                    <label>Poprawna odpowiedz: </label>
+                    <select name="poprawnaOdp">
+                        <option value="A">Odpowiedz A</option>
+                        <option value="B">Odpowiedz B</option>
+                        <option value="C">Odpowiedz C</option>
+                        <option value="D">Odpowiedz D</option>
+                    </select><br>
+                </div>
+                <label>Czas trwania (w sekundach):</label>
+                <input type="number" id="czasTrwania" name="czasTrwania"><br>
                 <button onclick="dodajNewsa()">Dodaj newsa</button>
-            </div>
             </div>
         </div>
         <div id="baza" style="display: none;">
@@ -66,10 +63,15 @@
                             <th>ID</th>
                             <th>Rodzaj</th>
                             <th>Tytuł / Treść</th>
+                            <th>Akcje</th>
                         </tr>
                     </thead>
                     <tbody id="wierszeBazy"></tbody>
                 </table>
+            </div>
+            <div id="edytujDane" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="naglowekEdycji">
+                <div id="formularzEdytuj">
+                </div>
             </div>
         </div>
         <div id="podglad">
@@ -83,17 +85,18 @@
         let previewVideoUrl = null;
         let pokazujOdpowiedz = false;
         let wybranyNewsZBazy = null;
+        let operacja = "dodaj";
+        let newsIdDoEdycji = null;
 
-        function dodajNewsa() {
-            const rodzaj = document.getElementById('rodzaj').value;
-            const formularz = document.querySelector('#formularz > div[type="' +
-                (rodzaj === 'zdjecie' || rodzaj === 'wideo' ? 'media' : rodzaj) + '"]');
+        function getDane(formularzId = "formularzDodaj") {
+            const formularz = document.getElementById(formularzId);
+            const rodzaj = formularz.querySelector('[name="rodzaj"]').value;
             const czasTrwania = parseInt(formularz.querySelector('[name="czasTrwania"]').value, 10);
             if (isNaN(czasTrwania) || czasTrwania <= 0) {
                 alert('Czas trwania musi być liczbą większą od zera.');
-                return;
+                return null;
             }
-            const dane = new FormData();
+            let dane = new FormData();
             dane.append('rodzaj', rodzaj);
             dane.append('czasTrwania', czasTrwania);
 
@@ -132,9 +135,14 @@
                 dane.append('poprawnaOdp', poprawnaOdp);
             } else {
                 alert('Nieznany rodzaj newsa.');
-                return;
+                return null;
             }
-            fetch('dodajNewsa.php', {
+            return dane;
+        }
+        function dodajNewsa() {
+            const dane = getDane();
+            if (!dane) return;
+            fetch('addNews.php', {
                 method: 'POST',
                 body: dane
             }).then((odpowiedz) => odpowiedz.text()).then((tekst) => {
@@ -161,23 +169,88 @@
             if (widok === 'baza') {
                 pobierzNewsyDoTabeli();
                 if (wybranyNewsZBazy) {
-                    updatePreview(wybranyNewsZBazy);
+                    updatePreview(null, wybranyNewsZBazy);
                 } else {
-                    updatePreview();
+                    updatePreview('dodaj');
                 }
+                operacja = "przegladaj";
             } else {
                 wybranyNewsZBazy = null;
                 pokazujOdpowiedz = false;
-                updateFormFields();
-                updatePreview();
+                operacja = "dodaj";
+                updateFormFields('dodaj');
+                updatePreview('dodaj');
             }
+        }
+
+        function edytujNewsa(news) {
+            if (!news) return;
+            let bazaDiv = document.getElementById('baza');
+            let h1 = bazaDiv.querySelector('h1');
+            let previousContent = h1.textContent;
+            h1.textContent = 'Edytuj newsa';
+            let tabelaDiv = document.getElementById('tabelaBaza');
+            tabelaDiv.style.display = 'none';
+            
+            const edytujDaneDiv = document.getElementById('edytujDane');
+            edytujDaneDiv.style.display = 'block';
+            const formularz = document.getElementById('formularzEdytuj');
+            let media = formularz.querySelector('[type="media"]');
+            let pytanie = formularz.querySelector('[type="pytanie_testowe"]');
+            formularz.querySelector('[name="rodzaj"]').value = news.rodzaj;
+            if (news.rodzaj == "zdjecie" || news.rodzaj == "wideo") {
+                media.style.display = 'block';
+                pytanie.style.display = 'none';
+                formularz.querySelector('[name="tytul"]').value = news.tytul;
+                formularz.querySelector('[name="opis"]').value = news.opis;
+                formularz.querySelector('[name="czasTrwania"]').value = news.czas;
+            } else if (news.rodzaj == "pytanie_testowe") {
+                media.style.display = 'none';
+                pytanie.style.display = 'block';
+                formularz.querySelector('[name="trescPytania"]').value = news.tresc;
+                formularz.querySelector('[name="odpA"]').value = news.odpowiedzi.A;
+                formularz.querySelector('[name="odpB"]').value = news.odpowiedzi.B;
+                formularz.querySelector('[name="odpC"]').value = news.odpowiedzi.C;
+                formularz.querySelector('[name="odpD"]').value = news.odpowiedzi.D;
+                formularz.querySelector('[name="poprawnaOdp"]').value = news.poprawnaOdpowiedz;
+                formularz.querySelector('[name="czasTrwania"]').value = news.czas;
+            }
+            formularz.style.display = 'block';
+            newsIdDoEdycji = news.id;
+        }
+
+        async function zapiszZmiany() {
+            let dane = getDane('formularzEdytuj');
+            if (!dane) return;
+            if (!newsIdDoEdycji) {
+                alert('Nie można zapisać zmian: brak ID newsa do edycji.');
+                return;
+            }
+            dane.append('id', newsIdDoEdycji);
+            try {
+                let response = await fetch("updateNews.php", {
+                    method: "POST",
+                    body: dane,
+                });
+                let wynik = await response.json();
+                if (wynik.sukces) {
+                    alert(wynik.komunikat);
+                    przywrocBaze();
+                }
+                else
+                    alert("Nie udalo sie zapisacs zmian, sprobuj ponownie. Blad: " + (wynik.komunikat || "Nieznany blad"));
+            } catch (error) {
+                console.error('Błąd podczas przygotowywania danych do wysłania:', error);
+                alert('Wystąpił błąd podczas przygotowywania danych do wysłania. Sprawdź konsolę dla szczegółów.');
+            }
+            pobierzNewsyDoTabeli();
         }
 
         function pobierzNewsyDoTabeli() {
             const wiersze = document.getElementById('wierszeBazy');
-            wiersze.innerHTML = '<tr><td colspan="3">Ładowanie danych...</td></tr>';
+            wiersze.innerHTML = '<tr><td colspan="4">Ładowanie danych...</td></tr>';
 
-            fetch('pobierzBazeNewsow.php')
+            fetch('getAllNews.php')
                 .then((odpowiedz) => odpowiedz.json())
                 .then((wynik) => {
                     if (!wynik.sukces) {
@@ -190,58 +263,103 @@
                         const id = document.createElement('td');
                         const rodzaj = document.createElement('td');
                         const tresc = document.createElement('td');
+                        const akcje = document.createElement('td');
 
                         id.textContent = news.id;
                         rodzaj.textContent = news.rodzaj;
-                        tresc.textContent = news.tresc || '(brak treści)';
-                        wiersz.append(id, rodzaj, tresc);
+                        let skroconaTresc = '(brak tresci)';
+                        if (news.tresc && news.tresc.length > 20) 
+                            skroconaTresc = news.tresc.substring(0, 20) + '...';
+                        if (news.tresc && news.tresc.length <= 20) 
+                            skroconaTresc = news.tresc;
+                        tresc.textContent = skroconaTresc;
+
+                        akcje.classList.add('akcjeTd');
+                        const edytujBtn = document.createElement('button');
+                        edytujBtn.textContent = 'Edytuj';
+                        edytujBtn.addEventListener('click', () => {
+                            edytujNewsa(news);
+                            operacja = "edytuj";
+                        });
+                        akcje.appendChild(edytujBtn);
+
+                        wiersz.append(id, rodzaj, tresc, akcje);
                         wiersz.classList.add('wiersz-newsa');
                         wiersz.addEventListener('click', () => {
                             wybranyNewsZBazy = news;
                             pokazujOdpowiedz = false;
-                            updatePreview(news);
+                            updatePreview(null, news);
                         });
                         wiersze.appendChild(wiersz);
                     });
                 })
                 .catch((blad) => {
-                    wiersze.innerHTML = '<tr><td colspan="3">Błąd: ' + blad.message + '</td></tr>';
+                    console.error('Błąd podczas pobierania danych:', blad);
+                    wiersze.innerHTML = '<tr><td colspan="4">Błąd: ' + blad.message + '</td></tr>';
                 });
         }
 
-        function updateFormFields() {
-            const type = document.getElementById('rodzaj').value;
-            document.querySelectorAll('#formularz > div[type]').forEach((section) => {
-                const sectionType = section.getAttribute('type');
-                const isMedia = sectionType === 'media' && (type === 'zdjecie' || type === 'wideo');
-                section.style.display = isMedia || sectionType === type ? '' : 'none';
-            });
-
-            document.getElementById('plik').accept = type === 'wideo' ? 'video/*' : 'image/*';
+        function updateFormFields(type) {
+            let formularz;
+            if (type == "dodaj") {
+                formularz = document.getElementById('formularzDodaj');
+            } else if (type == "edytuj") {
+                formularz = document.getElementById('formularzEdytuj');
+            }
+            const typeSelection = formularz.querySelector('select[name="rodzaj"]').value;
+                formularz.querySelectorAll('div[type]').forEach((section) => {
+                    const sectionType = section.getAttribute('type');
+                    if (sectionType == "media" && typeSelection == "zdjecie" || typeSelection == "wideo")
+                        section.style.display = '';
+                    else if (sectionType == "pytanie_testowe" && typeSelection == "pytanie_testowe")
+                        section.style.display = '';
+                    else
+                        section.style.display = 'none';
+                });
+                formularz.querySelector('input[name="plik"]').accept = type === 'wideo' ? 'video/*' : 'image/*';
         }
 
-        function updatePreview(danePodgladu = null) {
-            if (!previewFrame.contentDocument) return;
-
+        function updatePreview(type, news) {
+            if (typeof type === 'undefined') {
+                type = 'dodaj';
+            }
+            if (typeof type === 'object' && type !== null) {
+                news = type;
+                type = 'dodaj';
+            }
             const podglad = previewFrame.contentDocument;
-            const rodzaj = danePodgladu ? danePodgladu.rodzaj : document.getElementById('rodzaj').value;
-            const formularz = document.querySelector('[type="' +
-                (rodzaj === 'zdjecie' || rodzaj === 'wideo' ? 'media' : rodzaj) + '"]');
-            const daneFormularza = danePodgladu || {
-                rodzaj: rodzaj,
-                tytul: formularz.querySelector('[name="tytul"]')?.value || 'Tytul newsa',
-                opis: formularz.querySelector('[name="opis"]')?.value || 'Opis newsa',
-                plik: formularz.querySelector('[name="plik"]')?.files[0] || null,
-                trescPytania: formularz.querySelector('[name="trescPytania"]')?.value || 'Tresc pytania',
-                odpowiedzi: {
-                    A: formularz.querySelector('[name="odpA"]')?.value || 'Odpowiedz A',
-                    B: formularz.querySelector('[name="odpB"]')?.value || 'Odpowiedz B',
-                    C: formularz.querySelector('[name="odpC"]')?.value || 'Odpowiedz C',
-                    D: formularz.querySelector('[name="odpD"]')?.value || 'Odpowiedz D'
-                },
-                poprawnaOdpowiedz: formularz.querySelector('[name="poprawnaOdp"]')?.value.replace('odp', '') || ''
-            };
-            const dane = danePodgladu || daneFormularza;
+            if (!podglad || podglad.readyState !== 'complete' || !podglad.getElementById('mainTitle')) return;
+
+            let dane;
+            if (news) {
+                dane = news;
+            } else {
+                let formularzId;
+                if (type === 'edytuj') {
+                    formularzId = 'formularzEdytuj';
+                } else {
+                    formularzId = 'formularzDodaj';
+                }
+                const formularz = document.getElementById(formularzId);
+                if (!formularz) {
+                    throw new Error('Nie znaleziono formularza podglądu: ' + formularzId);
+                }
+                dane = {
+                    rodzaj: formularz.querySelector('select[name="rodzaj"]').value,
+                    tytul: formularz.querySelector('[name="tytul"]').value || 'Tytul newsa',
+                    opis: formularz.querySelector('[name="opis"]').value || 'Opis newsa',
+                    plik: formularz.querySelector('[name="plik"]').files[0] || null,
+                    trescPytania: formularz.querySelector('[name="trescPytania"]').value || 'Tresc pytania',
+                    odpowiedzi: {
+                        A: formularz.querySelector('[name="odpA"]').value || 'Odpowiedz A',
+                        B: formularz.querySelector('[name="odpB"]').value || 'Odpowiedz B',
+                        C: formularz.querySelector('[name="odpC"]').value || 'Odpowiedz C',
+                        D: formularz.querySelector('[name="odpD"]').value || 'Odpowiedz D',
+                    },
+                    poprawnaOdpowiedz: formularz.querySelector('[name="poprawnaOdp"]').value || 'A',
+                };
+            }
+            const rodzaj = dane.rodzaj;
             const tytulGlowny = podglad.getElementById('mainTitle');
             const podtytul = podglad.getElementById('subtitle');
             const pytanie = podglad.getElementById('question');
@@ -252,8 +370,6 @@
             trybPytan.textContent = pokazujOdpowiedz
                 ? 'Pokaż normalne odpowiedzi'
                 : 'Pokaż poprawną odpowiedź';
-            tytulGlowny.style.display = rodzaj === 'pytanie_testowe' ? 'none' : 'block';
-            podtytul.style.display = rodzaj === 'pytanie_testowe' ? 'none' : 'block';
             tytulGlowny.querySelector('.scroll-text').textContent = dane.tytul || 'Tytul newsa';
             podtytul.querySelector('.scroll-text').textContent = dane.opis || 'Opis newsa';
 
@@ -312,26 +428,72 @@
 
         function przelaczTrybPytan() {
             pokazujOdpowiedz = !pokazujOdpowiedz;
-            updatePreview(wybranyNewsZBazy);
+            if (operacja === "edytuj") {
+                updatePreview('edytuj');
+            } else if (operacja === "przegladaj") {
+                updatePreview(null, wybranyNewsZBazy);
+            } else {
+                updatePreview('dodaj');
+            }
         }
 
-        document.getElementById('rodzaj').addEventListener('change', () => {
-            updateFormFields();
-            updatePreview();
+        function przywrocBaze() {
+            document.getElementById('edytujDane').style.display = 'none';
+            document.getElementById('baza').querySelector('h1').textContent = 'Baza newsów';
+            document.getElementById('tabelaBaza').style.display = 'block';
+            operacja = "przegladaj";
+        }
+
+        document.querySelector('#formularzDodaj [name="rodzaj"]').addEventListener('change', () => {
+            updateFormFields('dodaj');
+            updatePreview('dodaj');
         });
-        document.querySelectorAll('#formularz input, #formularz select').forEach((field) => {
+        document.querySelectorAll('#formularzDodaj input, #formularzDodaj select').forEach((field) => {
             field.addEventListener('input', () => {
                 wybranyNewsZBazy = null;
-                updatePreview();
+                updatePreview("dodaj");
             });
             field.addEventListener('change', () => {
                 wybranyNewsZBazy = null;
-                updatePreview();
+                updatePreview("dodaj");
             });
         });
-        previewFrame.addEventListener('load', () => updatePreview(wybranyNewsZBazy));
-        updateFormFields();
+        previewFrame.addEventListener('load', () => updatePreview("dodaj", wybranyNewsZBazy));
+        updateFormFields("dodaj");
         zmienWidok('dodajNewsa');
+
+        const formularzEdytuj = document.getElementById('formularzEdytuj');
+        formularzEdytuj.innerHTML = document.querySelector('#formularzDodaj').innerHTML;
+        formularzEdytuj.querySelector('h1').remove();
+        let zapiszBtn = formularzEdytuj.querySelector('button');
+        zapiszBtn.type = 'zapisz';
+        zapiszBtn.textContent = 'Zapisz zmiany';
+        zapiszBtn.removeAttribute('onclick');
+        zapiszBtn.addEventListener('click', () => {
+            zapiszZmiany();
+        });
+        let anulujBtn = document.createElement('button');
+        anulujBtn.type = 'anuluj';
+        anulujBtn.textContent = 'Anuluj';
+        anulujBtn.addEventListener('click', () => {
+            przywrocBaze();
+        });
+        formularzEdytuj.appendChild(anulujBtn);
+
+        document.querySelectorAll('#formularzEdytuj input, #formularzEdytuj select').forEach((field) => {
+            field.addEventListener('input', () => {
+                wybranyNewsZBazy = null;
+                updatePreview("edytuj");
+            });
+            field.addEventListener('change', () => {
+                wybranyNewsZBazy = null;
+                updatePreview("edytuj");
+            });
+        })
+        document.querySelector('#formularzEdytuj [name="rodzaj"]').addEventListener('change', () => {
+            updateFormFields('edytuj');
+            updatePreview('edytuj');
+        });
     </script>
 </body>
 </html>
