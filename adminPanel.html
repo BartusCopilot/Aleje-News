@@ -246,6 +246,29 @@
             pobierzNewsyDoTabeli();
         }
 
+        async function usunNewsa(id) {
+            if (!confirm("Czy napewno chcesz usunac newsa o ID: " + id + " ?"))
+                return;
+            try {
+                let response = await fetch('deleteNews.php', {
+                    method: "POST",
+                    body: new URLSearchParams({id: id}),
+                });
+                let wynik = await response.json();
+                if (wynik.sukces) {
+                    alert(wynik.komunikat);
+                    pobierzNewsyDoTabeli();
+                }
+                else {
+                    alert(wynik.komunikat);
+                }
+            } catch (error) {
+                console.error("Błąd podczas usuwania newsa: " + error);
+                alert("Wystapil blad podczas usuwania newsa o id: " + id);
+            }
+        
+        }
+
         function pobierzNewsyDoTabeli() {
             const wiersze = document.getElementById('wierszeBazy');
             wiersze.innerHTML = '<tr><td colspan="4">Ładowanie danych...</td></tr>';
@@ -282,6 +305,17 @@
                             operacja = "edytuj";
                         });
                         akcje.appendChild(edytujBtn);
+
+                        const ukryjBtn = document.createElement('button');
+                        ukryjBtn.textContent = "Ukryj";
+                        akcje.appendChild(ukryjBtn);
+
+                        const usunBtn = document.createElement('button');
+                        usunBtn.textContent = "Usuń";
+                        usunBtn.addEventListener("click", () => {
+                            usunNewsa(news.id);
+                        });
+                        akcje.appendChild(usunBtn);
 
                         wiersz.append(id, rodzaj, tresc, akcje);
                         wiersz.classList.add('wiersz-newsa');
