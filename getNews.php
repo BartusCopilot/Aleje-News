@@ -6,7 +6,8 @@ $after = isset($_GET['after']) ? (int)$_GET['after'] : 0;
 
 $sql = "SELECT id, plik, tytul, opis, czas_trwania, rodzaj
         FROM news
-        WHERE id > $after
+        WHERE id > $after 
+        AND czy_ukryty = 0
         ORDER BY id ASC
         LIMIT 1";
 
@@ -21,7 +22,7 @@ $row = mysqli_fetch_assoc($result);
 
 if (!$row) {
     $fallback = mysqli_query($conn, "SELECT id, plik, tytul, opis, czas_trwania , rodzaj
-        FROM news ORDER BY id ASC LIMIT 1");
+        FROM news WHERE AND czy_ukryty = 0 ORDER BY id ASC LIMIT 1");
     $row = mysqli_fetch_assoc($fallback);
 }
 

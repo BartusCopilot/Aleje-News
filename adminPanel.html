@@ -259,14 +259,27 @@
                     alert(wynik.komunikat);
                     pobierzNewsyDoTabeli();
                 }
-                else {
+                else 
                     alert(wynik.komunikat);
-                }
             } catch (error) {
                 console.error("Błąd podczas usuwania newsa: " + error);
                 alert("Wystapil blad podczas usuwania newsa o id: " + id);
             }
-        
+        }
+
+        async function przelaczWidocznosc(newsId, przycisk) {
+            try {
+                let response = await fetch('changeVisibility.php', {
+                    method: "POST",
+                    body: new URLSearchParams({id: newsId}),
+                });
+                let wynik = await response.json();
+                if (wynik.sukces) 
+                    pobierzNewsyDoTabeli();
+            } catch (error) {
+                console.error("Blad podczas przelaczania widocznosci: " + error);
+                alert("Wystapil blad, sprobuj ponownie");
+            }
         }
 
         function pobierzNewsyDoTabeli() {
@@ -307,7 +320,13 @@
                         akcje.appendChild(edytujBtn);
 
                         const ukryjBtn = document.createElement('button');
-                        ukryjBtn.textContent = "Ukryj";
+                        if (news.czyUkryty == 1)
+                            ukryjBtn.textContent = "Pokaż";
+                        else
+                            ukryjBtn.textContent = "Ukryj";
+                        ukryjBtn.addEventListener("click", () => {
+                            przelaczWidocznosc(news.id, ukryjBtn);
+                        });
                         akcje.appendChild(ukryjBtn);
 
                         const usunBtn = document.createElement('button');

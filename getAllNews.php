@@ -11,6 +11,7 @@ $zapytanie = mysqli_query(
         news.tytul,
         news.opis,
         news.czas_trwania,
+        news.czy_ukryty,
         pytania_testowe.tresc_pytania,
         pytania_testowe.odp_a,
         pytania_testowe.odp_b,
@@ -37,6 +38,7 @@ while ($wiersz = mysqli_fetch_assoc($zapytanie)) {
         'tytul' => $wiersz['tytul'],
         'opis' => $wiersz['opis'],
         'czas' => (int) $wiersz['czas_trwania'],
+        'czyUkryty' => $wiersz['czy_ukryty'],
         'tresc' => $wiersz['rodzaj'] === 'pytanie_testowe'
             ? $wiersz['tresc_pytania']
             : $wiersz['tytul'],
