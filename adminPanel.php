@@ -1,3 +1,7 @@
+<?php
+    require_once 'db.php';
+    sprawdzLogowanie();
+?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -11,6 +15,7 @@
         <h1>Panel admina Aleje news</h1>
         <button onclick="zmienWidok('dodajNewsa')">Dodaj newsa</button>
         <button onclick="zmienWidok('baza')"> Wyswietl baze </button>
+        <button onclick="window.location = 'wyloguj.php'"> Wyloguj </button>
     </div>
     <div id="obszarRoboczy">
         <div id="dodajNewsa">

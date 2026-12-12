@@ -2,7 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 require_once 'db.php';
 
-$sql = "SELECT tytul FROM news WHERE tytul != 'Sprawdż swoją wiedzę !' ORDER BY id DESC;";
+$sql = "SELECT tytul FROM news WHERE tytul != 'Sprawdż swoją wiedzę !' AND czy_ukryty = 0 ORDER BY id DESC;";
 $result = mysqli_query($conn, $sql);
 if (!$result) {
     echo json_encode(['error' => 'Blad zapytania']);

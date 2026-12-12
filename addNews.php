@@ -2,6 +2,7 @@
 ini_set('display_errors', '0');
 header('Content-Type: application/json');
 require_once 'db.php';
+sprawdzLogowanie(true);
 
 if (empty($_POST) && empty($_FILES) && !empty($_SERVER['CONTENT_LENGTH'])) {
     http_response_code(413);
